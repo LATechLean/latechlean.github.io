@@ -56,7 +56,7 @@ Everything that renders a page is here and editable.
 
 ```
 _layouts/     default, home, page, post
-_includes/    head, header, footer, hero, lockup, gator-lockup
+_includes/    head, header, footer, hero, lockup, bulldog-lockup
 _sass/        latechlean.scss (the whole design system), syntax.scss (code blocks)
 assets/       main.scss (entry point) + image assets
 _posts/       announcements
@@ -80,13 +80,17 @@ The markup lives in `_includes/lockup.html` and is used at three sizes, set by
 the class passed in: `ll-word--header`, `ll-word--hero`, `ll-word--footer`.
 Change the include and every instance follows.
 
-The nav also carries the **gator lockup** (`_includes/gator-lockup.html`): an
-alligator silhouette with Lean's turnstile `⊢` running into its closed snout —
-the gator taking the goal off the board. It is roughly 6:1, so it belongs in
-headers, never in a square, and holds down to 34px tall. The gator must paint
-*over* the bar; the bar is drawn long on purpose so the snout swallows its end.
+The nav also carries the **bulldog lockup** (`_includes/bulldog-lockup.html`),
+which is a front-facing bulldog face biting down on Lean's turnstile `⊢`, so
+that the bulldog is chomping on the goal. It is drawn entirely with straight
+edges to match the rest of the system, it is roughly 1.3:1, and it holds down
+to 34px tall. The bar runs through the mouth and out of the far cheek, and the
+upper lip and the two fangs must paint *over* the bar. The eyes and nose are
+cut-outs, whereas the fangs are filled white to match the header panel.
 
-Square uses (favicon, avatar) take the plain ∀ instead.
+Square uses take the same face on a tile of the page ground.
+The favicon crops to the face, with the bar running edge to edge and no stem,
+whereas the touch icon and social image show the whole lockup.
 
 ### Tokens
 
@@ -118,17 +122,13 @@ lockfile keeps CI and local identical.
 This requires the repo's **Pages source to be set to "GitHub Actions"** under
 Settings → Pages, not "Deploy from a branch".
 
-## Credits and caveats
+## Credits
 
-- Alligator silhouette: [PhyloPic](https://www.phylopic.org), CC0, by Ananth
-  Srinivas. It is a raster at 1536px — fine on screen, but trace it to a vector
-  before printing large.
-- Louisiana outline (`assets/avatar-la-forall.png`, used for the
-  apple-touch-icon and social image; `favicon.png` is the plain ∀): Natural
-  Earth, public domain. Note the current brand sheet supersedes this mark in
-  favour of the gator, so those two `head.html` tags are worth revisiting.
+- Bulldog lockup, favicon, and avatar (`assets/bulldog-lockup.svg`,
+  `favicon.png`, `favicon.ico`, `assets/avatar-bulldog.png`): drawn for this
+  site.
+- Alligator silhouette (`assets/gator-lockup*`): [PhyloPic](https://www.phylopic.org),
+  CC0, by Ananth Srinivas.
+- Louisiana outline (`assets/avatar-la-forall.png`): Natural Earth, public
+  domain.
 - Archivo is served from Google Fonts.
-
-Louisiana Tech's own institutional mark is a **trademark**. The marks here are
-deliberately distinct — a ∀ rather than an outlined T, a different palette —
-but clear them with the university before any official use.
