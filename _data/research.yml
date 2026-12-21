@@ -1,0 +1,18 @@
+intro: "The goal is to formalize the derived categories of noncommutative projective schemes in mathlib, Lean’s mathematics library. This is a long-term project, and the parts below are only the beginning."
+parts:
+  - title: "Torsion theories and Giraud subcategories"
+    status: "Current work"
+    count_mathlib: true # adds "N contributions merged", counted from mathlib.yml
+    description: "Gabriel topologies on a ring, torsion theories on its modules, and Stenström’s classification of these localizations as Giraud subcategories."
+    links:
+      - { text: "See the contributions", url: "/#mathlib" }
+  - title: "The injective model structure"
+    status: "Next"
+    description: "The model structure on complexes, due to Hovey and Beke, that organizes the derived category of a Grothendieck category."
+  - title: "dg-categories"
+    status: "In progress, supported in part by Anthropic’s AI for Science program"
+    description: "dg-categories, dg-functors, dg-modules and the derived category of a dg-category, following Keller’s ICM 2006 survey."
+    links:
+      - { text: "Blueprint", url: "https://latechlean.github.io/dgcat-blueprint" }
+      - { text: "Source", url: "https://github.com/LATechLean/dgcat-blueprint" }
+      - { text: "Unreviewed machine drafts", url: "https://github.com/LATechLean/dgcat-staging" }

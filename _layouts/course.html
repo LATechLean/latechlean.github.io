@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<div class="wrapper">
+  <header class="entry-header">
+    <p class="entry-meta">{{ page.meta | escape }}</p>
+    <h1 class="entry-title">{{ page.title | escape }}</h1>
+  </header>
+  <div class="course-lead">{{ content }}</div>
+
+  <div class="course-layout">
+    <section class="course-layout__main section">
+      <h2 class="section__title">Coursework</h2>
+      <ul class="rows rows--large">
+        {%- for row in page.coursework %}
+        <li><a href="{{ row.url }}"><strong>{{ row.title | escape }}</strong><span{% if row.due %} class="is-due"{% endif %}>{{ row.due | default: row.note | escape }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    <section class="course-layout__side section">
+      <h2 class="section__title">Materials</h2>
+      <ul class="rows">
+        {%- for row in page.materials %}
+        <li><a href="{{ row.url }}"><strong>{{ row.title | escape }}</strong><span>{{ row.note | escape }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </div>
+
+  {%- assign posts = site.posts | where: "course", page.course_id -%}
+  {%- if posts.size > 0 %}
+  <section class="section">
+    <h2 class="section__title">Announcements</h2>
+    {% include post-list.html posts=posts %}
+  </section>
+  {%- endif %}
+</div>

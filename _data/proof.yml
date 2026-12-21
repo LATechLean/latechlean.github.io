@@ -1,0 +1,20 @@
+# The proof on the homepage, one entry per line of code, with the goal Lean
+# reports after that line. From Demo.lean in LATechLean/how-to-talk-math-with-an-llm.
+# If you change a line, check the states in Lean (`trace_state`) before editing them.
+caption: "The sum of two even numbers is even. Step through the proof to see what is left to show after each line."
+start: 2 # the line selected when the page loads
+steps:
+  - code: "theorem isEven_add (hm : IsEven m) (hn : IsEven n) : IsEven (m + n) := by"
+    context: ["m n : Nat", "hm : IsEven m", "hn : IsEven n"]
+    goal: "IsEven (m + n)"
+  - code: "  obtain ⟨k₁, hm⟩ := hm"
+    context: ["m n : Nat", "hn : IsEven n", "k₁ : Nat", "hm : m = 2 * k₁"]
+    goal: "IsEven (m + n)"
+  - code: "  obtain ⟨k₂, hn⟩ := hn"
+    context: ["m n k₁ : Nat", "hm : m = 2 * k₁", "k₂ : Nat", "hn : n = 2 * k₂"]
+    goal: "IsEven (m + n)"
+  - code: "  exists k₁ + k₂"
+    context: ["m n k₁ : Nat", "hm : m = 2 * k₁", "k₂ : Nat", "hn : n = 2 * k₂"]
+    goal: "m + n = 2 * (k₁ + k₂)"
+  - code: "  rw [hm, hn, Nat.mul_add]"
+    done: "The proof is complete."

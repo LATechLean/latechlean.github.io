@@ -1,0 +1,8 @@
+# Newest first. Each course can have its own page in courses/.
+- title: "Interactive Theorem Proving with Lean"
+  meta: "Math 490 / 587, Spring 2025"
+  description: "A hands-on introduction to formal verification and computer-assisted proof development, with 21 lectures, two homework sets and midterm projects."
+  links:
+    - { text: "Course page", url: "/courses/itpl-s25/" }
+    - { text: "Lecture files", url: "https://github.com/LATechLean/ITPLxS25/tree/main/ITPLxS25/lectures" }
+    - { text: "Midterm projects", url: "https://latechlean.github.io/projects" }

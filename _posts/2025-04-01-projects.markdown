@@ -7,6 +7,7 @@ categories: projects
 # which shadows anything this site puts under /projects/. Pin this post
 # outside that path so it stays reachable.
 permalink: /announcements/2025/04/01/midterm-projects.html
+course: itpl-s25
 ---
 
 Midterm Project descriptions are now available [here](https://latechlean.github.io/projects).

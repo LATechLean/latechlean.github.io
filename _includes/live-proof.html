@@ -1,0 +1,32 @@
+{%- comment -%}
+  Steps come from _data/proof.yml. Without JavaScript the starting step is shown
+  and the controls stay hidden; assets/live-proof.js makes the lines selectable.
+{%- endcomment -%}
+{%- assign proof = site.data.proof -%}
+<figure class="proof" data-live-proof>
+  <div class="proof__panels">
+    <ol class="proof__code" aria-label="Lean proof">
+      {%- for step in proof.steps -%}
+        <li><button class="proof__line" type="button" aria-pressed="{% if forloop.index == proof.start %}true{% else %}false{% endif %}"><span class="proof__number">{{ forloop.index }}</span><span>{{ step.code | escape }}</span></button></li>
+      {%- endfor -%}
+    </ol>
+    <div class="proof__goal">
+      <div aria-live="polite">
+        {%- for step in proof.steps -%}
+          <div class="proof__state"{% unless forloop.index == proof.start %} hidden{% endunless %}>
+            <p class="proof__count">{% if step.done %}No goals{% else %}1 goal{% endif %}</p>
+            {%- for line in step.context %}<p>{{ line | escape }}</p>{% endfor -%}
+            {%- if step.done %}<p>{{ step.done | escape }}</p>
+            {%- else %}<p class="proof__target"><span class="proof__turnstile">⊢</span> {{ step.goal | escape }}</p>{% endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="proof__controls" hidden>
+        <button class="button" type="button" data-back>Back</button>
+        <button class="button button--solid" type="button" data-next>Next step</button>
+      </div>
+    </div>
+  </div>
+  <figcaption class="proof__caption">{{ proof.caption | escape }}</figcaption>
+</figure>
+<script src="{{ '/assets/live-proof.js' | relative_url }}" defer></script>
