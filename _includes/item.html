@@ -1,0 +1,6 @@
+<article class="item">
+  <div class="item__meta">{{ include.item.meta | escape }}</div>
+  <h3>{{ include.item.title | escape }}</h3>
+  <p>{{ include.item.description | escape }}</p>
+  {%- if include.item.links %}{% include links.html links=include.item.links %}{% endif %}
+</article>

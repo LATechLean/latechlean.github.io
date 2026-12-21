@@ -18,10 +18,10 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Interactive Theorem Proving with Lean
+title: LA Tech Lean
 email: bfarman@latech.edu
 description: >- # this means to ignore newlines until "baseurl:"
-  This is the course website for Math 490/587 Spring 2025 at Louisiana Tech University.
+  LA Tech Lean supports research and teaching with the Lean theorem prover at Louisiana Tech University.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://latechlean.github.io" # needed for canonical + og:image absolute URLs
 twitter_username: 
@@ -35,8 +35,13 @@ plugins:
 sass:
   style: compressed
 
-header_pages:
-  - about.markdown
+# Site navigation, in order. The nav is an explicit list, not every page.
+nav:
+  - { title: "Research", url: "/#research" }
+  - { title: "Mathlib", url: "/#mathlib" }
+  - { title: "Courses", url: "/#courses" }
+  - { title: "About", url: "/#about" }
+  - { title: "GitHub", url: "https://github.com/LATechLean" }
 
 # Exclude from processing.
 # The following items will not be processed, by default.

@@ -1,0 +1,6 @@
+<p class="links">
+  {%- for link in include.links -%}
+    {%- assign first = link.url | slice: 0 -%}
+    <a href="{% if first == '/' %}{{ link.url | relative_url }}{% else %}{{ link.url }}{% endif %}">{{ link.text | escape }}</a>
+  {%- endfor -%}
+</p>

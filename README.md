@@ -1,10 +1,10 @@
 # latechlean.github.io
 
-Course website for **Math 490/587 — Interactive Theorem Proving with Lean** at
-Louisiana Tech University.
+Website for **LA Tech Lean**: research, mathlib contributions, talks and courses.
 
-Live at <https://latechlean.github.io>. Course materials live in a separate
-repo: [LATechLean/ITPLxS25](https://github.com/LATechLean/ITPLxS25).
+Live at <https://latechlean.github.io>. Materials for the Spring 2025 course
+live in a separate repo:
+[LATechLean/ITPLxS25](https://github.com/LATechLean/ITPLxS25).
 
 ## Running it locally
 
@@ -26,6 +26,29 @@ Note: the Gemfile includes `logger` explicitly. It left Ruby's default gems in
 Ruby 4.0, and Jekyll 4.4 still expects it — without it the server won't boot on
 Ruby 4.x.
 
+## Updating the homepage
+
+The homepage is assembled by `_layouts/home.html` from the files in `_data/`.
+To add an item, copy an existing entry and edit it.
+
+| File | Section |
+| --- | --- |
+| `index.markdown` | Headline and the sentence beside it |
+| `_data/proof.yml` | The proof stepper, with the goal after each line |
+| `_data/research.yml` | Research stages |
+| `_data/mathlib.yml` | Merged pull requests, copied from `farmanb/farmanb.github.io` |
+| `_data/talks.yml` | Talks |
+| `_data/courses.yml` | Courses |
+
+The goals in `proof.yml` are text, not live Lean output, so check them in Lean
+before changing a line.
+
+## Adding a course
+
+Add an entry to `_data/courses.yml`, then copy `courses/itpl-s25.markdown` and
+change its `permalink`, `course_id`, coursework and materials. Posts whose front
+matter has the same value under `course` are listed on that course page.
+
 ## Adding a post
 
 Create `_posts/YYYY-MM-DD-slug.markdown` with front matter:
@@ -36,15 +59,18 @@ layout: post
 title: "Homework 3"
 date: 2025-04-15 10:00:00 -0600
 categories: homework
+course: itpl-s25
 ---
 ```
 
-The first entry in `categories` is shown as a tag on the homepage list and on
-the post itself. Existing categories are `welcome`, `homework` and `projects`.
+With `course`, the post appears on that course page. Without it, the post appears
+in a News section on the homepage, which is hidden while there are no such posts.
+The first entry in `categories` is shown as a tag in those lists and on the post
+itself. Existing categories are `welcome`, `homework` and `projects`.
 Posts appear newest-first automatically; nothing needs registering.
 
 For a standalone page, add a file with `layout: page`, a `title`, and a
-`permalink`. To have it appear in the nav, add its path to `header_pages` in
+`permalink`. To have it appear in the nav, add it to `nav` in
 `_config.yml` — the nav is an explicit list, not everything in the repo.
 
 ## Layout of the repo
@@ -55,10 +81,13 @@ defaults at every turn, so the theme was replaced with a small one in-repo.
 Everything that renders a page is here and editable.
 
 ```
-_layouts/     default, home, page, post
-_includes/    head, header, footer, hero, lockup, bulldog-lockup
+_data/        homepage content (see above)
+_layouts/     default, home, page, post, course
+_includes/    head, header, footer, lockup, bulldog-lockup, live-proof, and
+              small list pieces (about, item, links, post-list)
+courses/      one page per course
 _sass/        latechlean.scss (the whole design system), syntax.scss (code blocks)
-assets/       main.scss (entry point) + image assets
+assets/       main.scss (entry point), live-proof.js, image assets
 _posts/       announcements
 ```
 
@@ -76,8 +105,8 @@ the real letter's advance width so spacing holds at any size. **Do not swap
 these for the Unicode characters ∀ (U+2200) and ∃ (U+2203)** — they fall back to
 a math font and won't match the surrounding type.
 
-The markup lives in `_includes/lockup.html` and is used at three sizes, set by
-the class passed in: `ll-word--header`, `ll-word--hero`, `ll-word--footer`.
+The markup lives in `_includes/lockup.html` and is used at two sizes, set by
+the class passed in: `ll-word--header` and `ll-word--footer`.
 Change the include and every instance follows.
 
 The nav also carries the **bulldog lockup** (`_includes/bulldog-lockup.html`),
@@ -96,15 +125,17 @@ whereas the touch icon and social image show the whole lockup.
 
 | Token | Value |
 | --- | --- |
-| Ink / text | `#201e1d` |
-| Accent red | `#ec3013` |
-| Accent red, text-safe on light | `#b8250f` |
-| Page ground | `#f3f2f2` |
+| Pine (headings, rules, dark panels) | `#143a2c` |
+| Body text | `#1b2621` |
+| Amber accent | `#c8750a` |
+| Amber, text-safe on light | `#8a4f00` |
+| Amber, on dark panels | `#f0a63a` |
+| Page ground | `#f2f5f1` |
 | Font | Archivo (400/500/700) |
-| Divider | 2px solid ink |
+| Divider | 2px solid pine |
 | Corner radius | 0 everywhere |
 
-The system is Modernist: flat, flush left, zero radius, 2px rules, red used
+The system is Modernist: flat, flush left, zero radius, 2px rules, amber used
 sparingly.
 
 ## Deployment

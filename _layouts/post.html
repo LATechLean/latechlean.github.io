@@ -4,6 +4,10 @@ layout: default
 <div class="wrapper">
   <article class="entry" itemscope itemtype="http://schema.org/BlogPosting">
     <header class="entry-header">
+      {%- if page.course %}
+        {%- assign course = site.pages | where: "course_id", page.course | first %}
+        {%- if course %}<p class="entry-course"><a href="{{ course.url | relative_url }}">{{ course.title | escape }}, {{ course.meta | escape }}</a></p>{% endif %}
+      {%- endif %}
       <p class="entry-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
         {%- if page.categories.size > 0 %}<span class="entry-cat">{{ page.categories | first }}</span>{% endif -%}

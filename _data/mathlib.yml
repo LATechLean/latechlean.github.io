@@ -1,0 +1,55 @@
+---
+# Copied from _data/mathlib.yml in farmanb/farmanb.github.io, where bin/mathlib-stats
+# generates it. To update, copy that file here again.
+updated: 2026-12-15
+repo: leanprover-community/mathlib4
+merged_count: 9
+open_count: 0
+total_count: 9
+merged:
+  - number: 44229
+    area: "Algebra/Homology/ShortComplex"
+    summary: "Pullbacks and pushouts of short exact sequences"
+    url: https://github.com/leanprover-community/mathlib4/pull/44229
+    date: 2026-09-26
+  - number: 44226
+    area: "CategoryTheory/ObjectProperty"
+    summary: "Closure properties of orthogonals and S. E. Dickson's theorem"
+    url: https://github.com/leanprover-community/mathlib4/pull/44226
+    date: 2026-09-26
+  - number: 36744
+    area: "CategoryTheory/Abelian/TorsionTheory"
+    summary: "Introduce torsion theory for abelian categories"
+    url: https://github.com/leanprover-community/mathlib4/pull/36744
+    date: 2026-03-16
+  - number: 35586
+    area: "CategoryTheory/Abelian/Preradical"
+    summary: "Introduce and characterize radicals"
+    url: https://github.com/leanprover-community/mathlib4/pull/35586
+    date: 2026-02-20
+  - number: 35585
+    area: "CategoryTheory/Abelian/Preradical"
+    summary: "Add Stenström's colon construction for preradicals"
+    url: https://github.com/leanprover-community/mathlib4/pull/35585
+    date: 2026-02-20
+  - number: 35514
+    area: "CategoryTheory/Abelian/Preradical"
+    summary: "Introduce basic definition of preradicals"
+    url: https://github.com/leanprover-community/mathlib4/pull/35514
+    date: 2026-02-19
+  - number: 33853
+    area: "RingTheory/IdealFilter"
+    summary: "Topologies associated to ideal filters"
+    url: https://github.com/leanprover-community/mathlib4/pull/33853
+    date: 2026-01-11
+  - number: 33390
+    area: "RingTheory/Ideal"
+    summary: "Generalize Submodule.colon to sets"
+    url: https://github.com/leanprover-community/mathlib4/pull/33390
+    date: 2025-12-29
+  - number: 33021
+    area: "RingTheory/IdealFilter"
+    summary: "Add ideal filters and Gabriel filters"
+    url: https://github.com/leanprover-community/mathlib4/pull/33021
+    date: 2025-12-18
+open: []

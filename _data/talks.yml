@@ -1,0 +1,8 @@
+# Newest first.
+- title: "How to Talk Math with an LLM"
+  meta: "December 16, 2026"
+  description: "A talk introducing Lean to undergraduate mathematics majors. It is concerned with how to trust a proof written by a language model."
+  links:
+    - { text: "Slides", url: "https://latechlean.github.io/how-to-talk-math-with-an-llm" }
+    - { text: "Lean demo", url: "https://github.com/LATechLean/how-to-talk-math-with-an-llm/blob/master/Demo.lean" }
+    - { text: "Exercises", url: "https://github.com/LATechLean/how-to-talk-math-with-an-llm/blob/master/Exercises.lean" }
