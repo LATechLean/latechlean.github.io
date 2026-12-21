@@ -104,3 +104,5 @@ requests build without deploying. The Pages source must be set to
   `favicon.png`, `favicon.ico`, `assets/avatar-bulldog.png`): drawn for this
   site.
 - Archivo is served from Google Fonts.
+- `assets/fonts/lean-code.woff2`: a renamed subset of
+  [JuliaMono](https://juliamono.netlify.app), SIL Open Font License.

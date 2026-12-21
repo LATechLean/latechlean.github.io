@@ -7,7 +7,19 @@
   <div class="proof__panels">
     <ol class="proof__code" aria-label="Lean proof">
       {%- for step in proof.steps -%}
-        <li><button class="proof__line" type="button" aria-pressed="{% if forloop.index == proof.start %}true{% else %}false{% endif %}"><span class="proof__number">{{ forloop.index }}</span><span>{{ step.code | escape }}</span></button></li>
+        {%- assign code = step.code | escape -%}
+        {%- for word in proof.keywords -%}
+          {%- capture mark -%}<span class="proof__keyword">{{ word }}</span>{%- endcapture -%}
+          {%- assign code = code | replace_first: word, mark -%}
+        {%- endfor -%}
+        {%- for word in proof.types -%}
+          {%- capture mark -%}<span class="proof__type">{{ word }}</span>{%- endcapture -%}
+          {%- assign code = code | replace: word, mark -%}
+        {%- endfor -%}
+        {%- capture break %}<span class="proof__one-line"> </span><span class="proof__break">
+    </span>{% endcapture -%}
+        {%- assign code = code | replace: "|", break -%}
+        <li><button class="proof__line" type="button" aria-pressed="{% if forloop.index == proof.start %}true{% else %}false{% endif %}"><span class="proof__number">{{ forloop.index }}</span><span>{{ code }}</span></button></li>
       {%- endfor -%}
     </ol>
     <div class="proof__goal">
@@ -15,9 +27,23 @@
         {%- for step in proof.steps -%}
           <div class="proof__state"{% unless forloop.index == proof.start %} hidden{% endunless %}>
             <p class="proof__count">{% if step.done %}No goals{% else %}1 goal{% endif %}</p>
-            {%- for line in step.context %}<p>{{ line | escape }}</p>{% endfor -%}
+            {%- for line in step.context -%}
+              {%- assign name = line | split: " : " | first -%}
+              {%- capture rest -%}{{ line | remove_first: name | escape }}{%- endcapture -%}
+              {%- for word in proof.types -%}
+                {%- capture mark -%}<span class="proof__type">{{ word }}</span>{%- endcapture -%}
+                {%- assign rest = rest | replace: word, mark -%}
+              {%- endfor -%}
+              <p><span class="proof__name">{{ name | escape }}</span>{{ rest }}</p>
+            {%- endfor -%}
             {%- if step.done %}<p>{{ step.done | escape }}</p>
-            {%- else %}<p class="proof__target"><span class="proof__turnstile">⊢</span> {{ step.goal | escape }}</p>{% endif -%}
+            {%- else %}
+              {%- assign goal = step.goal | escape -%}
+              {%- for word in proof.types -%}
+                {%- capture mark -%}<span class="proof__type">{{ word }}</span>{%- endcapture -%}
+                {%- assign goal = goal | replace: word, mark -%}
+              {%- endfor -%}
+              <p class="proof__target"><span class="proof__turnstile">⊢</span> {{ goal }}</p>{% endif -%}
           </div>
         {%- endfor -%}
       </div>
@@ -29,4 +55,4 @@
   </div>
   <figcaption class="proof__caption">{{ proof.caption | escape }}</figcaption>
 </figure>
-<script src="{{ '/assets/live-proof.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/live-proof.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

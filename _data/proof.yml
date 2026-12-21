@@ -3,8 +3,11 @@
 # If you change a line, check the states in Lean (`trace_state`) before editing them.
 caption: "The sum of two even numbers is even. Step through the proof to see what is left to show after each line."
 start: 2 # the line selected when the page loads
+keywords: [theorem, obtain, exists, rw, by]
+types: [IsEven]
+# A "|" marks where a long line breaks when it does not fit.
 steps:
-  - code: "theorem isEven_add (hm : IsEven m) (hn : IsEven n) : IsEven (m + n) := by"
+  - code: "theorem isEven_add (hm : IsEven m)|(hn : IsEven n) :|IsEven (m + n) := by"
     context: ["m n : Nat", "hm : IsEven m", "hn : IsEven n"]
     goal: "IsEven (m + n)"
   - code: "  obtain ⟨k₁, hm⟩ := hm"
