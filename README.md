@@ -103,8 +103,6 @@ requests build without deploying. The Pages source must be set to
 - Bulldog lockup, favicon, and avatar (`assets/bulldog-lockup.svg`,
   `favicon.png`, `favicon.ico`, `assets/avatar-bulldog.png`): drawn for this
   site.
-- Alligator silhouette (`assets/gator-lockup*`): [PhyloPic](https://www.phylopic.org),
-  CC0, by Ananth Srinivas.
 - Louisiana outline (`assets/avatar-la-forall.png`): Natural Earth, public
   domain.
 - Archivo is served from Google Fonts.
