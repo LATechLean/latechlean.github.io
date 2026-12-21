@@ -21,7 +21,7 @@
 title: LA Tech Lean
 email: bfarman@latech.edu
 description: >- # this means to ignore newlines until "baseurl:"
-  LA Tech Lean supports research and teaching with the Lean theorem prover at Louisiana Tech University.
+  Research and teaching with the Lean theorem prover at Louisiana Tech University.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://latechlean.github.io" # needed for canonical + og:image absolute URLs
 twitter_username: 
