@@ -184,7 +184,7 @@ a { color: $amber-text; text-decoration-thickness: 1px; text-underline-offset: 2
   column-gap: 48px;
 }
 
-.stages {
+.parts {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -196,7 +196,7 @@ a { color: $amber-text; text-decoration-thickness: 1px; text-underline-offset: 2
   h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.15; letter-spacing: -0.015em; }
   p { margin: 0 0 8px; }
 }
-.stages__status { font-size: 16px; font-weight: 500; color: $amber-text; }
+.parts__status { font-size: 16px; font-weight: 500; color: $amber-text; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; }

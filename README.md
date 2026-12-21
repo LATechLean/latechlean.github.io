@@ -26,7 +26,7 @@ The site is then at <http://127.0.0.1:4000>. Restart the server after changing
 | --- | --- |
 | `index.markdown` | Headline and the sentence beside it |
 | `_data/proof.yml` | Proof stepper, with the goal after each line |
-| `_data/research.yml` | Research stages |
+| `_data/research.yml` | Current parts of the research project |
 | `_data/mathlib.yml` | Merged pull requests, copied from `farmanb/farmanb.github.io` |
 | `_data/talks.yml` | Talks |
 | `_data/courses.yml` | Courses |

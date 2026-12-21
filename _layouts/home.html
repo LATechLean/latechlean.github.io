@@ -22,16 +22,16 @@ layout: default
   <section class="section" id="research">
     <h2 class="section__title">Research</h2>
     <p class="section__intro">{{ site.data.research.intro | escape }}</p>
-    <ol class="stages">
-      {%- for stage in site.data.research.stages %}
+    <ul class="parts">
+      {%- for part in site.data.research.parts %}
       <li>
-        <h3>{{ forloop.index }}. {{ stage.title | escape }}</h3>
-        <p class="stages__status">{{ stage.status | escape }}{% if stage.count_mathlib %}, {{ merged.size }} contributions merged{% endif %}</p>
-        <p>{{ stage.description | escape }}</p>
-        {%- if stage.links %}{% include links.html links=stage.links %}{% endif %}
+        <h3>{{ part.title | escape }}</h3>
+        <p class="parts__status">{{ part.status | escape }}{% if part.count_mathlib %}, {{ merged.size }} contributions merged{% endif %}</p>
+        <p>{{ part.description | escape }}</p>
+        {%- if part.links %}{% include links.html links=part.links %}{% endif %}
       </li>
       {%- endfor %}
-    </ol>
+    </ul>
   </section>
 
   <section class="section" id="mathlib">

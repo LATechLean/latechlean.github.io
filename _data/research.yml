@@ -1,5 +1,5 @@
-intro: "The goal is to formalize the derived categories of noncommutative projective schemes in mathlib, Lean’s mathematics library. The work has three stages."
-stages:
+intro: "The goal is to formalize the derived categories of noncommutative projective schemes in mathlib, Lean’s mathematics library. This is a long-term project, and the parts below are only the beginning."
+parts:
   - title: "Torsion theories and Giraud subcategories"
     status: "Current work"
     count_mathlib: true # adds "N contributions merged", counted from mathlib.yml
